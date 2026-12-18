@@ -8,6 +8,8 @@
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://www.sankuchuari.com/">
   <link rel="icon" href="/imgs/avatar.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/css/APlayer.min.css">
+  <script src="/js/APlayer.min.js"></script>
   <noscript>
     <meta http-equiv="refresh" content="0; url=https://www.sankuchuari.com/">
   </noscript>
@@ -22,7 +24,6 @@
       --bg-dark: rgb(37, 35, 40);
       --accent-orange: orange;
       --accent-warm: #ffb347;
-      --accent-green: #2ea043;
       --card-bg: rgba(37, 35, 40, 0.84);
       --card-border: rgba(255, 165, 0, 0.24);
       --text-main: #f3f1f6;
@@ -143,14 +144,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px;
+      padding: 28px 20px;
       background:
         linear-gradient(180deg, rgba(37, 35, 40, 0.72) 0%, rgba(37, 35, 40, 0.88) 100%),
         url('/imgs/bg-cover.jpeg') center / cover no-repeat fixed;
     }
 
-    .card {
+    .layout {
       width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      flex: 1 1 500px;
       max-width: 520px;
       background: var(--card-bg);
       backdrop-filter: blur(14px);
@@ -163,6 +175,7 @@
 
     .card-banner {
       position: relative;
+      z-index: 1;
       height: 112px;
       background:
         linear-gradient(180deg, rgba(37, 35, 40, 0.15) 0%, rgba(37, 35, 40, 0.88) 100%),
@@ -185,14 +198,16 @@
     }
 
     .card-body {
+      position: relative;
+      z-index: 2;
       padding: 0 28px 26px;
       text-align: center;
     }
 
-    /* 致敬原版滚动旋转头像 */
+    /* 致敬原版滚动旋转头像，且确保旋转合成层始终位于横幅上方 */
     .avatar-wrap {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       width: 88px;
       height: 88px;
       margin: -44px auto 12px;
@@ -201,6 +216,7 @@
       background: linear-gradient(135deg, orange, #ffcf70);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
       cursor: pointer;
+      transform: translateZ(0);
     }
     .avatar {
       width: 100%;
@@ -208,6 +224,8 @@
       border-radius: 50%;
       object-fit: cover;
       display: block;
+      backface-visibility: hidden;
+      will-change: transform;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .avatar-wrap:hover .avatar,
@@ -342,6 +360,133 @@
       flex-wrap: wrap;
     }
 
+    /* 右侧 2024 旧站音乐播单面板 */
+    .music-panel {
+      flex: 0 1 350px;
+      width: 350px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .music-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .music-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-warm);
+      letter-spacing: 0.4px;
+    }
+    .music-tip {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .music-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* APlayer 暗色怀旧主题覆盖 */
+    .music-panel .aplayer {
+      margin: 0;
+      background: rgba(24, 22, 27, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      box-shadow: none;
+      color: var(--text-main);
+      overflow: hidden;
+    }
+    .music-panel .aplayer .aplayer-info {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 10px 8px 10px;
+    }
+    .music-panel .aplayer .aplayer-info .aplayer-music .aplayer-title {
+      color: #fff;
+      font-size: 13.5px;
+    }
+    .music-panel .aplayer .aplayer-info .aplayer-music .aplayer-author {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .music-panel .aplayer .aplayer-info .aplayer-controller .aplayer-time {
+      color: var(--text-muted);
+    }
+    .music-panel .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon path {
+      fill: var(--text-sub);
+    }
+    .music-panel .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon:hover path {
+      fill: orange;
+    }
+    .music-panel .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .music-panel .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar .aplayer-loaded {
+      background: rgba(255, 165, 0, 0.35);
+    }
+    .music-panel .aplayer .aplayer-list {
+      max-height: 332px !important;
+      overflow-y: auto;
+    }
+    .music-panel .aplayer .aplayer-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .music-panel .aplayer .aplayer-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 165, 0, 0.35);
+      border-radius: 999px;
+    }
+    .music-panel .aplayer .aplayer-list ol li {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      height: 34px;
+      line-height: 34px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+    .music-panel .aplayer .aplayer-list ol li:hover {
+      background: rgba(255, 165, 0, 0.12);
+      color: #fff;
+    }
+    .music-panel .aplayer .aplayer-list ol li.aplayer-list-light {
+      background: rgba(255, 165, 0, 0.18);
+      color: #fff;
+    }
+    .music-panel .aplayer .aplayer-list ol li .aplayer-list-index,
+    .music-panel .aplayer .aplayer-list ol li .aplayer-list-author {
+      color: var(--text-muted);
+    }
+    .music-panel .aplayer .aplayer-list ol li.aplayer-list-light .aplayer-list-index,
+    .music-panel .aplayer .aplayer-list ol li.aplayer-list-light .aplayer-list-author {
+      color: var(--accent-warm);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        flex-direction: column;
+        align-items: center;
+      }
+      .card, .music-panel {
+        width: 100%;
+        max-width: 520px;
+        flex: none;
+      }
+      .music-panel .aplayer .aplayer-list {
+        max-height: 240px !important;
+      }
+    }
+
     @media (max-width: 480px) {
       .card-body { padding: 0 20px 22px; }
       .actions { flex-direction: column; }
@@ -377,48 +522,60 @@
   <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 
   <main class="stage">
-    <section id="card" class="card">
-      <div class="card-banner">
-        <span class="archive-badge">2024.02 · 旧址归档</span>
-      </div>
-      <div class="card-body">
-        <div id="avatar-wrap" class="avatar-wrap" title="点一下转一圈">
-          <img class="avatar" src="/imgs/avatar.jpg" alt="Sankuchuari 头像" width="82" height="82">
+    <div id="layout" class="layout">
+      <section class="card">
+        <div class="card-banner">
+          <span class="archive-badge">2024.02 · 旧址归档</span>
         </div>
-        <h1 class="name">Sankuchuari.</h1>
-        <div class="tags">
-          <span class="tag">天真</span>
-          <span class="tag">呆</span>
-        </div>
-        <div class="motto">
-          <p>“勇敢追求梦想,做喜欢的自己”</p>
-          <p>“一个简单普通的MtF”</p>
-        </div>
+        <div class="card-body">
+          <div id="avatar-wrap" class="avatar-wrap" title="点一下转一圈">
+            <img class="avatar" src="/imgs/avatar.jpg" alt="Sankuchuari 头像" width="82" height="82">
+          </div>
+          <h1 class="name">Sankuchuari.</h1>
+          <div class="tags">
+            <span class="tag">天真</span>
+            <span class="tag">呆</span>
+          </div>
+          <div class="motto">
+            <p>“勇敢追求梦想,做喜欢的自己”</p>
+            <p>“一个简单普通的MtF”</p>
+          </div>
 
-        <div class="notice">
-          <p class="notice-title">小站搬家公告</p>
-          <p class="notice-text">
-            这个 2024 年的静态小站已经封存啦。现在博客已用 Rust 重构并迁至新家
-            <strong>www.sankuchuari.com</strong>，保留一点老站的小动画怀个旧，马上带你过去～
+          <div class="notice">
+            <p class="notice-title">小站搬家公告</p>
+            <p class="notice-text">
+              这个 2024 年的静态小站已经封存啦。现在博客已用 Rust 重构并迁至新家
+              <strong>www.sankuchuari.com</strong>，保留一点老站的小动画怀个旧，马上带你过去～
+            </p>
+          </div>
+
+          <p id="countdown-line" class="countdown-line">
+            将在 <span id="countdown-num" class="countdown-num">5</span> 秒后自动前往新站
           </p>
+
+          <div class="actions">
+            <a id="go-now" class="btn btn-primary" href="https://www.sankuchuari.com/">立即前往 www.sankuchuari.com &rarr;</a>
+            <button id="toggle-pause" class="btn btn-ghost" type="button">暂停跳转，多看一会儿</button>
+          </div>
+
+          <footer class="footer">
+            <span>2024 Hexo · Theme Cola</span>
+            <span>&rarr;</span>
+            <span>2026 Rust · Sanctuary</span>
+          </footer>
         </div>
+      </section>
 
-        <p id="countdown-line" class="countdown-line">
-          将在 <span id="countdown-num" class="countdown-num">5</span> 秒后自动前往新站
-        </p>
-
-        <div class="actions">
-          <a id="go-now" class="btn btn-primary" href="https://www.sankuchuari.com/">立即前往 www.sankuchuari.com &rarr;</a>
-          <button id="toggle-pause" class="btn btn-ghost" type="button">暂停跳转，多看一会儿</button>
+      <aside class="music-panel" aria-label="2024 旧站音乐播单">
+        <div class="music-header">
+          <span class="music-title">旧站音乐盒 · 13 首回忆歌单</span>
+          <span class="music-tip">播放时自动暂停跳转</span>
         </div>
-
-        <footer class="footer">
-          <span>2024 Hexo · Theme Cola</span>
-          <span>&rarr;</span>
-          <span>2026 Rust · Sanctuary</span>
-        </footer>
-      </div>
-    </section>
+        <div class="music-wrap">
+          <div id="aplayer"></div>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <script>
@@ -432,7 +589,7 @@
       var rafId = null;
 
       var loadEl = document.getElementById("load");
-      var cardEl = document.getElementById("card");
+      var layoutEl = document.getElementById("layout");
       var progressEl = document.getElementById("progress");
       var numEl = document.getElementById("countdown-num");
       var lineEl = document.getElementById("countdown-line");
@@ -456,6 +613,27 @@
           void avatarWrap.offsetWidth;
           avatarWrap.classList.add("is-spinning");
         });
+      }
+
+      function pauseRedirect(reasonText) {
+        if (paused) return;
+        paused = true;
+        if (rafId) window.cancelAnimationFrame(rafId);
+        if (pauseBtn) pauseBtn.textContent = "继续前往新站";
+        if (lineEl) lineEl.textContent = reasonText || "已暂停自动跳转，随时可以点击上方按钮前往新站";
+      }
+
+      function resumeRedirect() {
+        if (!paused) return;
+        paused = false;
+        lastTick = 0;
+        if (pauseBtn) pauseBtn.textContent = "暂停跳转，多看一会儿";
+        if (lineEl) {
+          lineEl.innerHTML = '将在 <span id="countdown-num" class="countdown-num"></span> 秒后自动前往新站';
+          numEl = document.getElementById("countdown-num");
+        }
+        renderCountdown();
+        rafId = window.requestAnimationFrame(step);
       }
 
       function renderCountdown() {
@@ -486,27 +664,32 @@
 
       if (pauseBtn) {
         pauseBtn.addEventListener("click", function () {
-          paused = !paused;
           if (paused) {
-            if (rafId) window.cancelAnimationFrame(rafId);
-            pauseBtn.textContent = "继续前往新站";
-            if (lineEl) lineEl.textContent = "已暂停自动跳转，随时可以点击上方按钮前往新站";
+            resumeRedirect();
           } else {
-            lastTick = 0;
-            pauseBtn.textContent = "暂停跳转，多看一会儿";
-            if (lineEl) {
-              lineEl.innerHTML = '将在 <span id="countdown-num" class="countdown-num"></span> 秒后自动前往新站';
-              numEl = document.getElementById("countdown-num");
-            }
-            renderCountdown();
-            rafId = window.requestAnimationFrame(step);
+            pauseRedirect();
           }
+        });
+      }
+
+      /* 初始化 2024 旧站原版 APlayer 歌单 */
+      if (typeof APlayer === "function" && document.getElementById("aplayer")) {
+        var musics = [{"name":"暗恋人类日记","artist":"Bo Peep/洛天依Official","url":"https://music.163.com/song/media/outer/url?id=1962946869.mp3","cover":"https://p2.music.126.net/7lmNUCceXOW0aP_7EpwtKQ==/109951167653673138.jpg?param=200y200"},{"name":"詩","artist":"心华/doriko/茶米DEVI","url":"https://music.163.com/song/media/outer/url?id=41672080.mp3","cover":"https://p1.music.126.net/xZ6LySLSgYz98kO8mGbp4Q==/1387583675775967.jpg?param=200y200"},{"name":"甩葱歌","artist":"初音ミク","url":"https://music.163.com/song/media/outer/url?id=4892550.mp3","cover":"https://p2.music.126.net/s9CJ7kFhlNnGcGz-qOMaZg==/1278732023153498.jpg?param=200y200"},{"name":"千本桜","artist":"黒うさP/初音ミク","url":"https://music.163.com/song/media/outer/url?id=26096272.mp3","cover":"https://p1.music.126.net/Eez3bqyDCuzHd9pqXH6TUw==/109951164270676617.jpg?param=200y200"},{"name":"深海少女","artist":"ゆうゆ/初音ミク","url":"https://music.163.com/song/media/outer/url?id=469073360.mp3","cover":"https://p1.music.126.net/vUctQgqXFx9d3oA3ofKriA==/18668607929793307.jpg?param=200y200"},{"name":"蘇州恋慕","artist":"Fukase/みきとP","url":"https://music.163.com/song/media/outer/url?id=408557936.mp3","cover":"https://p2.music.126.net/4DmW8jcYLFUtBypS7bNAIA==/109951165796907357.jpg?param=200y200"},{"name":"Running In The Dark ","artist":"MONKEY MAJIK/塞壬唱片-MSR","url":"https://music.163.com/song/media/outer/url?id=1990154664.mp3","cover":"https://p1.music.126.net/xxQXfMnMlJyMlydzVsRcag==/109951167974724190.jpg?param=130y130"},{"name":"「喧闹法则」SPEED OF LIGHT","artist":"塞壬唱片-MSR/DJ Okawari/二宮愛","url":"https://music.163.com/song/media/outer/url?id=1403774122.mp3","cover":"https://p1.music.126.net/slodr8c8GhxdkgaHnA1jCg==/109951164497982814.jpg?param=200y200"},{"name":"SPLASH FREE","artist":"島﨑信長/鈴木達央/代永翼/平川大輔/宮野真守","url":"https://music.163.com/song/media/outer/url?id=27804900.mp3","cover":"https://p1.music.126.net/SxXoBZDWjQgLE9ojZkyERQ==/5744948255235706.jpg?param=200y200"},{"name":"横竖撇点折","artist":"漆柚/赤leopard/春野萌Moe/凯玟桑","url":"https://music.163.com/song/media/outer/url?id=1418588748.mp3","cover":"https://p1.music.126.net/ZNEYFyRZs0_W2M3Z1MQYcA==/109951164649119136.jpg?param=200y200"},{"name":"寻","artist":"伦桑/漆柚/纱朵/赤leopard","url":"https://music.163.com/song/media/outer/url?id=1419082698.mp3","cover":"https://p1.music.126.net/R6SnNt6iWyYNioR3C1RbpQ==/109951164655951138.jpg?param=200y200"},{"name":"反派死于话多","artist":"漆柚/祖娅纳惜","url":"https://music.163.com/song/media/outer/url?id=571616478.mp3","cover":"https://p1.music.126.net/Zd7PRankQ9ahmD3y2fGAIA==/109951163336299246.jpg?param=200y200"},{"name":"一话一世界","artist":"雪霏岚岚/早木旋子/张小她/倒悬的橘子/双笙/宁采臣/A路人/漆柚/YUKIri/warma/LKs/洛天依/乐正绫/LS","url":"https://music.163.com/song/media/outer/url?id=1302601503.mp3","cover":"https://p1.music.126.net/KuEjitsnKt05FxnoKD0xcw==/109951163466304647.jpg?param=200y200"}];
+        var ap = new APlayer({
+          container: document.getElementById("aplayer"),
+          theme: "#ff9900",
+          listFolded: false,
+          listMaxHeight: "332px",
+          audio: musics
+        });
+        ap.on("play", function () {
+          pauseRedirect("正在听旧站歌单，已自动暂停跳转");
         });
       }
 
       window.setTimeout(function () {
         if (loadEl) loadEl.classList.add("is-hidden");
-        if (cardEl) cardEl.classList.add("to-up");
+        if (layoutEl) layoutEl.classList.add("to-up");
         renderCountdown();
         rafId = window.requestAnimationFrame(step);
       }, introMs);
