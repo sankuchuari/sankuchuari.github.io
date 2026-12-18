@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>页面已迁至新站 | Sankuchuari的小站</title>
+  <meta name="description" content="Sankuchuari 的 2024 旧静态博客已归档，现已迁至全新站点 sankuchuari.com。">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.sankuchuari.com/">
+  <link rel="icon" href="/imgs/avatar.jpg" type="image/jpeg">
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://www.sankuchuari.com/">
+  </noscript>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: rgb(37, 35, 40);
+      --accent-orange: orange;
+      --accent-warm: #ffb347;
+      --accent-green: #2ea043;
+      --card-bg: rgba(37, 35, 40, 0.84);
+      --card-border: rgba(255, 165, 0, 0.24);
+      --text-main: #f3f1f6;
+      --text-sub: #c6c0cf;
+      --text-muted: #9b93a8;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 保留 2024 原版开屏加载动画 */
+    .load {
+      width: 100%;
+      height: 100vh;
+      background-color: rgb(37, 35, 40);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .load.is-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .load-circle {
+      width: 80px;
+      height: 80px;
+      border: 8px solid orange;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: rotate 1s linear infinite;
+      filter: drop-shadow(0 0 3px orange);
+    }
+    .load-circle-inner {
+      width: 40px;
+      height: 40px;
+      border: 8px solid orange;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: rotate-reverse 0.5s linear infinite;
+    }
+    .load-text {
+      margin-top: 20px;
+      font-size: 24px;
+      color: orange;
+      display: flex;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+    .load-text span {
+      margin: 0 5px;
+      text-shadow: 5px 5px 5px orange;
+      animation: move 1s linear infinite;
+    }
+    .load-text span:nth-child(1) { animation-delay: -0.6s; }
+    .load-text span:nth-child(2) { animation-delay: -0.5s; }
+    .load-text span:nth-child(3) { animation-delay: -0.4s; }
+    .load-text span:nth-child(4) { animation-delay: -0.3s; }
+    .load-text span:nth-child(5) { animation-delay: -0.2s; }
+    .load-text span:nth-child(6) { animation-delay: -0.1s; }
+    .load-text span:nth-child(7) { animation-delay: 0s; }
+
+    @keyframes rotate {
+      0% { transform: rotate(0); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes rotate-reverse {
+      0% { transform: rotate(0); }
+      100% { transform: rotate(-360deg); }
+    }
+    @keyframes move {
+      0% { transform: translateY(0%) rotate(0) scale(1); }
+      20% { transform: translateY(20%) rotate(10deg) scale(1.2); }
+      80% { transform: translateY(-10%) rotate(-20deg) scale(0.8); }
+      100% { transform: translateY(0) rotate(0) scale(1); }
+    }
+
+    /* 保留 2024 原版顶部绿色进度条 */
+    .progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 3px;
+      background-color: green;
+      box-shadow: 0 0 8px rgba(0, 180, 0, 0.7);
+      transition: width cubic-bezier(0.215, 0.610, 0.355, 1) 0.12s;
+      z-index: 9998;
+    }
+
+    /* 保留 2024 原版上浮入场动画 */
+    .to-up {
+      animation: toUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes toUp {
+      from { transform: translateY(15px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .stage {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background:
+        linear-gradient(180deg, rgba(37, 35, 40, 0.72) 0%, rgba(37, 35, 40, 0.88) 100%),
+        url('/imgs/bg-cover.jpeg') center / cover no-repeat fixed;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-banner {
+      position: relative;
+      height: 112px;
+      background:
+        linear-gradient(180deg, rgba(37, 35, 40, 0.15) 0%, rgba(37, 35, 40, 0.88) 100%),
+        url('/imgs/avatar-bg.jpeg') center / cover no-repeat;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 14px 16px;
+    }
+
+    .archive-badge {
+      font-size: 12px;
+      line-height: 1;
+      color: var(--accent-warm);
+      background: rgba(37, 35, 40, 0.78);
+      border: 1px solid rgba(255, 165, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .card-body {
+      padding: 0 28px 26px;
+      text-align: center;
+    }
+
+    /* 致敬原版滚动旋转头像 */
+    .avatar-wrap {
+      width: 88px;
+      height: 88px;
+      margin: -44px auto 12px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, orange, #ffcf70);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .avatar-wrap:hover .avatar,
+    .avatar-wrap.is-spinning .avatar {
+      transform: rotate(360deg);
+    }
+
+    .name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #fff;
+    }
+
+    .tags {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--accent-warm);
+      background: rgba(255, 165, 0, 0.12);
+      border: 1px solid rgba(255, 165, 0, 0.25);
+      border-radius: 6px;
+      padding: 2px 10px;
+    }
+
+    .motto {
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text-sub);
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    .notice-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-warm);
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .notice-text {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+    .notice-text strong {
+      color: #ffd08a;
+      font-weight: 600;
+    }
+
+    .old-path {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .countdown-line {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .countdown-num {
+      display: inline-block;
+      min-width: 1.2em;
+      font-weight: 700;
+      color: orange;
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff9900, #ffad33);
+      color: #1f1c22;
+      box-shadow: 0 6px 18px rgba(255, 153, 0, 0.28);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 480px) {
+      .card-body { padding: 0 20px 22px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .load-circle, .load-circle-inner, .load-text span, .to-up {
+        animation: none !important;
+      }
+      .load {
+        transition: opacity 0.2s ease;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="load" class="load" aria-hidden="true">
+    <div class="load-circle">
+      <div class="load-circle-inner"></div>
+    </div>
+    <p class="load-text">
+      <span>L</span>
+      <span>O</span>
+      <span>A</span>
+      <span>D</span>
+      <span>I</span>
+      <span>N</span>
+      <span>G</span>
+    </p>
+  </div>
+
+  <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <main class="stage">
+    <section id="card" class="card">
+      <div class="card-banner">
+        <span class="archive-badge">404 · 旧址已迁移</span>
+      </div>
+      <div class="card-body">
+        <div id="avatar-wrap" class="avatar-wrap" title="点一下转一圈">
+          <img class="avatar" src="/imgs/avatar.jpg" alt="Sankuchuari 头像" width="82" height="82">
+        </div>
+        <h1 class="name">Sankuchuari.</h1>
+        <div class="tags">
+          <span class="tag">天真</span>
+          <span class="tag">呆</span>
+        </div>
+        <div class="motto">
+          <p>“勇敢追求梦想,做喜欢的自己”</p>
+          <p>“一个简单普通的MtF”</p>
+        </div>
+
+        <div class="notice">
+          <p class="notice-title">小站搬家公告</p>
+          <p class="notice-text">
+            这个 2024 年的静态小站已经封存啦。现在博客已用 Rust 重构并迁至新家
+            <strong>www.sankuchuari.com</strong>，保留一点老站的小动画怀个旧，马上带你过去～
+          </p>
+      <p id="old-path" class="old-path" hidden></p>
+        </div>
+
+        <p id="countdown-line" class="countdown-line">
+          将在 <span id="countdown-num" class="countdown-num">5</span> 秒后自动前往新站
+        </p>
+
+        <div class="actions">
+          <a id="go-now" class="btn btn-primary" href="https://www.sankuchuari.com/">立即前往 www.sankuchuari.com &rarr;</a>
+          <button id="toggle-pause" class="btn btn-ghost" type="button">暂停跳转，多看一会儿</button>
+        </div>
+
+        <footer class="footer">
+          <span>2024 Hexo · Theme Cola</span>
+          <span>&rarr;</span>
+          <span>2026 Rust · Sanctuary</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var targetUrl = "https://www.sankuchuari.com/";
+      var totalMs = 5000;
+      var introMs = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 850;
+      var elapsedMs = 0;
+      var paused = false;
+      var lastTick = 0;
+      var rafId = null;
+
+      var loadEl = document.getElementById("load");
+      var cardEl = document.getElementById("card");
+      var progressEl = document.getElementById("progress");
+      var numEl = document.getElementById("countdown-num");
+      var lineEl = document.getElementById("countdown-line");
+      var pauseBtn = document.getElementById("toggle-pause");
+      var avatarWrap = document.getElementById("avatar-wrap");
+      var oldPathEl = document.getElementById("old-path");
+
+      if (oldPathEl && window.location.pathname && window.location.pathname !== "/") {
+        try {
+          oldPathEl.textContent = "旧址路径：" + decodeURIComponent(window.location.pathname);
+          oldPathEl.hidden = false;
+        } catch (e) {
+          oldPathEl.textContent = "旧址路径：" + window.location.pathname;
+          oldPathEl.hidden = false;
+        }
+      }
+
+      if (avatarWrap) {
+        avatarWrap.addEventListener("click", function () {
+          avatarWrap.classList.remove("is-spinning");
+          void avatarWrap.offsetWidth;
+          avatarWrap.classList.add("is-spinning");
+        });
+      }
+
+      function renderCountdown() {
+        var ratio = Math.min(1, elapsedMs / totalMs);
+        var pct = Math.round(ratio * 100);
+        if (progressEl) {
+          progressEl.style.width = pct + "%";
+          progressEl.setAttribute("aria-valuenow", String(pct));
+        }
+        var remainingSec = Math.max(0, Math.ceil((totalMs - elapsedMs) / 1000));
+        if (numEl) {
+          numEl.textContent = String(remainingSec);
+        }
+      }
+
+      function step(now) {
+        if (paused) return;
+        if (!lastTick) lastTick = now;
+        elapsedMs += now - lastTick;
+        lastTick = now;
+        renderCountdown();
+        if (elapsedMs >= totalMs) {
+          window.location.replace(targetUrl);
+          return;
+        }
+        rafId = window.requestAnimationFrame(step);
+      }
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", function () {
+          paused = !paused;
+          if (paused) {
+            if (rafId) window.cancelAnimationFrame(rafId);
+            pauseBtn.textContent = "继续前往新站";
+            if (lineEl) lineEl.textContent = "已暂停自动跳转，随时可以点击上方按钮前往新站";
+          } else {
+            lastTick = 0;
+            pauseBtn.textContent = "暂停跳转，多看一会儿";
+            if (lineEl) {
+              lineEl.innerHTML = '将在 <span id="countdown-num" class="countdown-num"></span> 秒后自动前往新站';
+              numEl = document.getElementById("countdown-num");
+            }
+            renderCountdown();
+            rafId = window.requestAnimationFrame(step);
+          }
+        });
+      }
+
+      window.setTimeout(function () {
+        if (loadEl) loadEl.classList.add("is-hidden");
+        if (cardEl) cardEl.classList.add("to-up");
+        renderCountdown();
+        rafId = window.requestAnimationFrame(step);
+      }, introMs);
+    })();
+  </script>
+</body>
+</html>
